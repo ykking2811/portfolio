@@ -70,9 +70,28 @@
   /* Custom Easing & Motion Curves */
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-fast: 150ms;
   --duration-normal: 250ms;
   --duration-slow: 400ms;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 220ms var(--ease-out) forwards;
 }
 
 @keyframes fadeIn {
@@ -133,17 +152,50 @@ body {
 }
 
 .glass-card {
+  position: relative;
   background: rgba(18, 18, 21, 0.75);
   backdrop-filter: blur(12px);
   border: 1px solid var(--color-outline-variant);
-  transition: transform var(--duration-normal) var(--ease-spring),
-              border-color var(--duration-normal) var(--ease-snappy),
-              box-shadow var(--duration-normal) var(--ease-snappy);
+  transition: transform var(--duration-normal) var(--ease-out),
+              border-color var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
 }
 
-.glass-card:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .glass-card:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.08);
+  }
+}
+
+.specular-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(56, 189, 248, 0.1),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .specular-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.btn-tactile {
+  transition: transform 140ms var(--ease-out), filter 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
 }
 
 .material-symbols-outlined {

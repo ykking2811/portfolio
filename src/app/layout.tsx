@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import QuantumBackground from "@/components/QuantumBackground";
 import CustomCursor from "@/components/CustomCursor";
+import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: "Yashodhan Kulkarni | Portfolio",
@@ -31,7 +32,7 @@ export default function RootLayout({
         <QuantumBackground />
         <Navbar />
         <div className="flex-grow pt-16 relative z-10">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </div>
         <Footer />
       </body>

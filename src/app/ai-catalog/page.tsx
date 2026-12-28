@@ -343,9 +343,9 @@ export default function AICatalog() {
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className={`px-4 py-2 rounded-xl text-xs font-mono transition-all duration-300 ${
+            className={`px-4 py-2 rounded-xl text-xs font-mono btn-tactile transition-colors duration-200 ${
               activeCategory === cat
-                ? "bg-primary text-on-primary font-bold shadow-lg shadow-primary/20 scale-105"
+                ? "bg-primary text-on-primary font-bold shadow-lg shadow-primary/20"
                 : "bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/40"
             }`}
           >
@@ -405,11 +405,11 @@ export default function AICatalog() {
       {/* Lightbox Modal */}
       {selectedItemIndex !== null && filteredItems[selectedItemIndex] && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 md:p-8"
           onClick={() => setSelectedItemIndex(null)}
         >
           <div
-            className="relative max-w-5xl w-full max-h-[90vh] bg-surface-container border border-outline-variant rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-2xl"
+            className="animate-scale-up relative max-w-5xl w-full max-h-[90vh] bg-surface-container border border-outline-variant rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
